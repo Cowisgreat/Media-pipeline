@@ -1,0 +1,51 @@
+# Speech Augmentation Dataset Configuration
+# Generates noise/environment augmentation samples for speech AI training
+# Focus: realistic noise profiles, room acoustics, and signal degradation
+
+dataset:
+  name: "speech_augmentation_v1"
+  seed: 2718
+  version: "1.0.0"
+
+audio:
+  count: 200
+  duration_range: [1.0, 8.0]
+  sample_rate: 16000       # Standard speech sample rate
+  bit_depth: 16
+  variations:
+    tempos: [100]          # Not relevant for speech, fixed
+    keys: ["C"]            # Base frequency carrier
+    waveforms: ["sine", "triangle"]
+    effects:
+      # Room acoustics simulation
+      - name: "reverb"
+        params:
+          room_size: [0.05, 0.95]     # Closet to cathedral
+          damping: [0.1, 0.9]
+      # Background noise at various levels
+      - name: "noise"
+        params:
+          snr_db: [0, 40]              # Very noisy to very clean
+          noise_type: ["white", "pink"]
+      # Telephone/codec bandwidth limiting
+      - name: "eq"
+        params:
+          low_gain_db: [-18, 0]        # Simulate low-cut
+          mid_gain_db: [-3, 6]
+          high_gain_db: [-18, 0]       # Simulate high-cut
+      # AGC / broadcast compression
+      - name: "compression"
+        params:
+          threshold_db: [-35, -10]
+          ratio: [2, 10]
+    max_effects_per_sample: 4
+
+audacity:
+  generate_macros: true
+  macro_export_format: "WAV"
+  macro_effects_chain:
+    - "Normalize"
+    - "Noise Reduction"
+    - "Compressor"
+    - "Limiter"
+  pipe_commands: true

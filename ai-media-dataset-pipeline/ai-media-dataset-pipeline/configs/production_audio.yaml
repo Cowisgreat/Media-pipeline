@@ -1,0 +1,70 @@
+# Production Audio Dataset Configuration
+# Generates 500 diverse audio samples with comprehensive parameter coverage
+# Estimated generation time: ~60s | Disk: ~400MB
+
+dataset:
+  name: "production_audio_v1"
+  seed: 12345
+  version: "1.0.0"
+
+audio:
+  count: 500
+  duration_range: [1.5, 15.0]
+  sample_rate: 44100
+  bit_depth: 16
+  variations:
+    tempos: [60, 72, 80, 90, 100, 110, 120, 130, 140, 150, 160, 180, 200]
+    keys: ["C", "C#", "D", "Eb", "E", "F", "F#", "G", "Ab", "A", "Bb", "B"]
+    waveforms: ["sine", "square", "sawtooth", "triangle"]
+    scales: ["major", "minor", "pentatonic", "blues"]
+    effects:
+      - name: "reverb"
+        params:
+          room_size: [0.05, 0.95]
+          damping: [0.1, 0.9]
+      - name: "noise"
+        params:
+          snr_db: [3, 40]
+          noise_type: ["white", "pink"]
+      - name: "eq"
+        params:
+          low_gain_db: [-12, 12]
+          mid_gain_db: [-8, 8]
+          high_gain_db: [-12, 12]
+      - name: "compression"
+        params:
+          threshold_db: [-40, -5]
+          ratio: [1.5, 12]
+      - name: "distortion"
+        params:
+          gain_db: [3, 35]
+          mix: [0.05, 0.9]
+      - name: "chorus"
+        params:
+          rate_hz: [0.3, 6.0]
+          depth: [0.05, 0.9]
+          mix: [0.1, 0.7]
+      - name: "delay"
+        params:
+          delay_ms: [30, 600]
+          feedback: [0.05, 0.8]
+          mix: [0.1, 0.6]
+    max_effects_per_sample: 5
+
+audacity:
+  generate_macros: true
+  macro_export_format: "WAV"
+  macro_effects_chain:
+    - "Normalize"
+    - "Compressor"
+    - "Reverb"
+    - "Limiter"
+  pipe_commands: true
+  batch_script: true
+
+lmms:
+  generate_projects: false
+  export_format: "wav"
+
+ardour:
+  generate_sessions: false

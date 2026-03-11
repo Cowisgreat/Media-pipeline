@@ -1,0 +1,30 @@
+version: "3.8"
+
+services:
+  # Generate a dataset with default config
+  generate:
+    build: .
+    volumes:
+      - ./output:/app/output
+      - ./configs:/app/configs
+    command: ["--config", "configs/sample_config.yaml", "--output", "output/"]
+
+  # Generate a production-scale audio dataset
+  generate-production:
+    build: .
+    volumes:
+      - ./datasets:/app/output
+      - ./configs:/app/configs
+    command: ["--config", "configs/production_audio.yaml", "--output", "output/"]
+
+  # Run diversity analysis on an existing dataset
+  analyze:
+    build: .
+    volumes:
+      - ./output:/app/output
+    entrypoint: ["python", "-m", "src.analyze"]
+    command: [
+      "--input", "output/",
+      "--report", "output/reports/diversity.json",
+      "--config", "configs/sample_config.yaml",
+    ]

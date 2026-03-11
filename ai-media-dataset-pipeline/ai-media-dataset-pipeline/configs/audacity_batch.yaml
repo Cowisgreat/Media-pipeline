@@ -1,0 +1,57 @@
+# Audacity Batch Processing Configuration
+# Generates audio samples + Audacity macro scripts + mod-script-pipe commands
+# Focus: demonstrating Audacity automation and batch workflow capabilities
+
+dataset:
+  name: "audacity_batch_demo"
+  seed: 7777
+  version: "1.0.0"
+
+audio:
+  count: 50
+  duration_range: [3.0, 12.0]
+  sample_rate: 44100
+  bit_depth: 16
+  variations:
+    tempos: [80, 100, 120, 140]
+    keys: ["C", "D", "E", "G", "A"]
+    waveforms: ["sine", "square", "sawtooth", "triangle"]
+    effects:
+      - name: "reverb"
+        params:
+          room_size: [0.2, 0.7]
+          damping: [0.3, 0.6]
+      - name: "noise"
+        params:
+          snr_db: [8, 30]
+          noise_type: ["white", "pink"]
+      - name: "eq"
+        params:
+          low_gain_db: [-6, 6]
+          mid_gain_db: [-3, 3]
+          high_gain_db: [-6, 6]
+      - name: "compression"
+        params:
+          threshold_db: [-25, -10]
+          ratio: [2, 6]
+
+audacity:
+  generate_macros: true
+  macro_export_format: "WAV"
+  macro_effects_chain:
+    - "Normalize"
+    - "Compressor"
+    - "Reverb"
+    - "Limiter"
+    - "TruncateSilence"
+  macro_variations:
+    - name: "gentle_master"
+      chain: ["Normalize", "Compressor:Threshold=-12 Ratio=2.0", "Limiter"]
+    - name: "aggressive_compress"
+      chain: ["Normalize", "Compressor:Threshold=-30 Ratio=8.0", "Limiter"]
+    - name: "ambient_reverb"
+      chain: ["Normalize", "Reverb:RoomSize=90 Reverberance=80", "Limiter"]
+    - name: "broadcast_ready"
+      chain: ["Normalize", "Compressor:Threshold=-18 Ratio=4.0", "Equalization", "Limiter"]
+  pipe_commands: true
+  batch_script: true

@@ -1,0 +1,38 @@
+# Music Theory Dataset Configuration
+# Generates samples emphasizing musical structure: scales, chord progressions, modes
+# Useful for training music understanding / transcription models
+
+dataset:
+  name: "music_theory_v1"
+  seed: 3141
+  version: "1.0.0"
+
+audio:
+  count: 100
+  duration_range: [4.0, 20.0]
+  sample_rate: 44100
+  bit_depth: 16
+  variations:
+    tempos: [60, 72, 84, 96, 108, 120, 132, 144, 160]
+    keys: ["C", "C#", "D", "Eb", "E", "F", "F#", "G", "Ab", "A", "Bb", "B"]
+    waveforms: ["sine", "triangle", "sawtooth"]
+    scales: ["major", "minor", "pentatonic", "blues", "dorian", "mixolydian", "phrygian", "lydian"]
+    note_densities: [8, 12, 16, 24, 32]
+    effects:
+      - name: "reverb"
+        params:
+          room_size: [0.15, 0.5]
+          damping: [0.3, 0.5]
+      - name: "eq"
+        params:
+          low_gain_db: [-3, 3]
+          mid_gain_db: [-2, 2]
+          high_gain_db: [-3, 3]
+    max_effects_per_sample: 2
+
+lmms:
+  generate_projects: true
+  default_soundfont: "GeneralUser_GS.sf2"
+  export_format: "wav"
+  export_quality: 192
+  instruments: ["piano", "guitar", "strings", "organ", "electric_piano"]

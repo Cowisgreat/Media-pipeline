@@ -1,0 +1,61 @@
+dataset:
+  name: "demo_audio_video_set"
+  seed: 42
+  version: "0.1.0"
+
+audio:
+  count: 20
+  duration_range: [2.0, 10.0]
+  sample_rate: 44100
+  bit_depth: 16
+  variations:
+    tempos: [80, 100, 120, 140, 160]
+    keys: ["C", "D", "E", "F", "G", "A", "B"]
+    waveforms: ["sine", "square", "sawtooth", "triangle"]
+    effects:
+      - name: "reverb"
+        params:
+          room_size: [0.2, 0.8]
+          damping: [0.3, 0.7]
+      - name: "noise"
+        params:
+          snr_db: [5, 30]
+          noise_type: ["white", "pink"]
+      - name: "eq"
+        params:
+          low_gain_db: [-6, 6]
+          mid_gain_db: [-3, 3]
+          high_gain_db: [-6, 6]
+      - name: "compression"
+        params:
+          threshold_db: [-30, -10]
+          ratio: [2, 8]
+
+video:
+  count: 10
+  resolution: [1920, 1080]
+  fps: 30
+  duration_range: [3.0, 15.0]
+  variations:
+    transitions: ["cut", "fade", "dissolve", "wipe"]
+    text_overlays: true
+    color_grades: ["neutral", "warm", "cool", "high_contrast"]
+    backgrounds: ["solid", "gradient", "noise_pattern"]
+
+audacity:
+  macro_export_format: "WAV"
+  macro_effects_chain:
+    - "Normalize"
+    - "Compressor"
+    - "Reverb"
+
+lmms:
+  default_soundfont: "GeneralUser_GS.sf2"
+  export_format: "wav"
+  export_quality: 192
+
+mlt:
+  profile: "atsc_1080p_30"
+  consumer: "avformat"
+  output_codec: "libx264"
+  audio_codec: "aac"

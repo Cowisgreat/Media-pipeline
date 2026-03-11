@@ -1,0 +1,28 @@
+# Production Video Dataset Configuration
+# Generates 200 diverse video compositions as MLT XML
+# Estimated generation time: ~30s | Disk: ~50MB (XML only)
+
+dataset:
+  name: "production_video_v1"
+  seed: 54321
+  version: "1.0.0"
+
+video:
+  count: 200
+  resolution: [1920, 1080]
+  fps: 30
+  duration_range: [2.0, 20.0]
+  scenes_range: [2, 12]
+  variations:
+    transitions: ["cut", "fade", "dissolve", "wipe", "slide", "iris"]
+    text_overlays: true
+    color_grades: ["neutral", "warm", "cool", "high_contrast", "desaturated", "neon"]
+    backgrounds: ["solid", "gradient", "noise_pattern", "checkerboard"]
+    overlay_styles: ["lower_third", "centered", "watermark", "corner_bug"]
+
+mlt:
+  profile: "atsc_1080p_30"
+  consumer: "avformat"
+  output_codec: "libx264"
+  audio_codec: "aac"
+  crf: 18
